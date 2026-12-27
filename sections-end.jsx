@@ -86,7 +86,7 @@ function Pricing() {
             <div className="pricing-price">
               $9.99<em style={{ color: "rgb(20, 32, 30)", fontFamily: "\"Instrument Serif\"" }}></em>
             </div>
-            <div className="pricing-trial">7-day free trial. Then a one-time payment via Apple ID.</div>
+            <div className="pricing-trial">14-day free trial. Then a one-time payment via Apple ID.</div>
             <ul className="pricing-includes">
               <li><span className="check">{Icons.check}</span> All record types & smart features</li>
               <li><span className="check">{Icons.check}</span> Up to 6 family profiles</li>
@@ -141,7 +141,7 @@ function FAQ() {
   },
   {
     q: "Is there a subscription?",
-    a: "No. After a 7-day free trial, you pay a small one-time fee through your Apple ID and you're done. No subscriptions, no ads, no surprise charges. All future features are included."
+    a: "No. After a 14-day free trial, you pay a small one-time fee through your Apple ID and you're done. No subscriptions, no ads, no surprise charges. All future features are included."
   }];
 
 
@@ -189,7 +189,7 @@ function FinalCTA() {
           </h2>
           <p className="lede">
             Join the people choosing private, on-device health records.
-            7-day free trial. Then yours forever.
+            14-day free trial. Then yours forever.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap" }}>
             <AppStoreBadge url={APP_STORE_URL} />
