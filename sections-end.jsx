@@ -3,7 +3,7 @@
 function Gallery() {
   const cards = [
   { src: "assets/app-store/iphone-home.jpg", alt: "Medicyn Home screen on iPhone" },
-  { src: "assets/app-store/ipad-home.jpg", alt: "Medicyn Home screen on iPad, with sidebar" },
+  { src: "assets/app-store/ipad-home.jpg", w: 1050, alt: "Medicyn Home screen on iPad, with sidebar" },
   { src: "assets/app-store/iphone-records.jpg", alt: "Records screen with eight record types" },
   { src: "assets/app-store/iphone-medication.jpg", alt: "Medication details in dark mode" },
   { src: "assets/app-store/iphone-appointments.jpg", alt: "Appointments with a reminder set" },
@@ -12,50 +12,28 @@ function Gallery() {
 
 
   const trackRef = React.useRef(null);
-  const sectionRef = React.useRef(null);
 
-  React.useEffect(() => {
-    const onScroll = () => {
-      const sec = sectionRef.current;
-      const tr = trackRef.current;
-      if (!sec || !tr) return;
-      const r = sec.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // animate when section is in viewport
-      const range = vh + sec.offsetHeight;
-      const pos = vh - r.top; // 0 when section starts entering, range when it has fully passed
-      const p = Math.max(0, Math.min(1, pos / range));
-      const max = tr.scrollWidth - window.innerWidth + 64;
-      tr.style.transform = `translate3d(${-p * Math.max(0, max)}px, 0, 0)`;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  // Arrow buttons move the row by roughly one screen; touch users just swipe
+  const move = (direction) => {
+    const track = trackRef.current;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({ left: direction * track.clientWidth * 0.7, behavior: calm ? "auto" : "smooth" });
+  };
 
   return (
-    <section className="section gallery" ref={sectionRef}>
-      <div className="container" style={{ paddingBottom: 24 }}>
-        <Reveal>
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">A closer look</span>
-              <h2 className="h-1" style={{ marginTop: 24 }}>
-                Crafted for <em>everyday</em> use.
-              </h2>
-            </div>
-            <p className="lede">Every screen designed with care. Choose between light and dark modes. Built to feel like a part of iOS — never a stranger to it.
-
-
-            </p>
-          </div>
-        </Reveal>
+    <section className="section gallery">
+      <div className="container gallery-head">
+        <h2 className="h-2">Crafted for everyday use.</h2>
+        <div className="gallery-nav">
+          <button onClick={() => move(-1)} aria-label="Previous screenshots" className="flip">{Icons.arrow}</button>
+          <button onClick={() => move(1)} aria-label="Next screenshots">{Icons.arrow}</button>
+        </div>
       </div>
-      <div className="gallery-track" ref={trackRef}>
-        {cards.map((c, i) =>
-        <div className="gallery-card" key={i}>
-            <img className="gallery-shot" src={c.src} alt={c.alt} loading="lazy" />
-          </div>
+      {/* tabIndex lets keyboard users scroll the row with the arrow keys */}
+      <div className="gallery-track" ref={trackRef} tabIndex="0" role="region" aria-label="App screenshots">
+        {cards.map((c) =>
+        /* width/height reserve the right space before each image loads */
+        <img className="gallery-shot" key={c.src} src={c.src} alt={c.alt} width={c.w || 644} height="1400" loading="lazy" />
         )}
       </div>
     </section>);
@@ -64,12 +42,11 @@ function Gallery() {
 
 function Pricing() {
   return (
-    <section className="section pricing" id="pricing">
+    <section className="section section-major pricing" id="pricing">
       <div className="container">
         <Reveal>
           <div style={{ textAlign: "center", marginBottom: 64 }}>
-            <span className="eyebrow" style={{ justifyContent: "center" }}>Pricing</span>
-            <h2 className="h-1" style={{ marginTop: 24 }}>
+            <h2 className="h-1">
               Pay once. <em>Use forever.</em>
             </h2>
             <p className="lede" style={{ margin: "24px auto 0" }}>No subscriptions. No tiers. No upsells. A one-time fee for unlimited access to every current and future feature.
@@ -81,10 +58,10 @@ function Pricing() {
         <Reveal>
           <div className="pricing-card">
             <div className="pricing-tag">
-              <span className="dot"></span> Lifetime access
+              Lifetime access
             </div>
             <div className="pricing-price">
-              $9.99<em style={{ color: "rgb(20, 32, 30)", fontFamily: "\"Instrument Serif\"" }}></em>
+              $9.99
             </div>
             <div className="pricing-trial">14-day free trial. Then a one-time payment via Apple ID.</div>
             <ul className="pricing-includes">
@@ -99,7 +76,7 @@ function Pricing() {
             <div style={{ display: "flex", justifyContent: "center", marginTop: 8 }}>
               <AppStoreBadge url={APP_STORE_URL} />
             </div>
-            <div style={{ fontSize: 12, color: "var(--ink-4)", marginTop: 24 }}>
+            <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 24 }}>
               Switching devices? Use "Restore Purchases" to reactivate Lifetime Access.
             </div>
           </div>
@@ -151,10 +128,9 @@ function FAQ() {
     <section className="section" id="faq" style={{ background: "var(--bg)" }}>
       <div className="container">
         <Reveal>
-          <div style={{ textAlign: "center", marginBottom: 80 }}>
-            <span className="eyebrow" style={{ justifyContent: "center" }}>Frequently asked</span>
-            <h2 className="h-1" style={{ marginTop: 24 }}>
-              Questions, <em>answered</em>.
+          <div style={{ textAlign: "center", marginBottom: 48 }}>
+            <h2 className="h-2">
+              Questions, answered.
             </h2>
           </div>
         </Reveal>
@@ -162,11 +138,14 @@ function FAQ() {
           <div className="faq-list">
             {items.map((item, i) =>
             <div className={`faq-item ${open === i ? "open" : ""}`} key={i}>
-                <button className="faq-question" onClick={() => setOpen(open === i ? -1 : i)}>
-                  <span>{item.q}</span>
-                  <span className="faq-toggle">{Icons.plus}</span>
-                </button>
-                <div className="faq-answer">
+                <h3>
+                  {/* aria-expanded tells screen readers whether the answer is showing */}
+                  <button className="faq-question" aria-expanded={open === i} aria-controls={`faq-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
+                    <span>{item.q}</span>
+                    <span className="faq-toggle">{Icons.plus}</span>
+                  </button>
+                </h3>
+                <div className="faq-answer" id={`faq-${i}`}>
                   <div className="faq-answer-inner">{item.a}</div>
                 </div>
               </div>
@@ -183,16 +162,14 @@ function FinalCTA() {
     <section className="final-cta">
       <div className="container">
         <Reveal>
-          <span className="eyebrow" style={{ justifyContent: "center" }}>Get Medicyn</span>
           <h2 className="h-1">
-            Take your health <em>back</em>.
+            Take your health back.
           </h2>
           <p className="lede">
-            Join the people choosing private, on-device health records.
-            14-day free trial. Then yours forever.
+            Try everything free for 14 days. If you keep it, pay $9.99 once.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap" }}>
-            <AppStoreBadge url={APP_STORE_URL} />
+            <AppStoreBadge url={APP_STORE_URL} light />
           </div>
         </Reveal>
       </div>
@@ -211,7 +188,6 @@ function Footer() {
               <span>Medicyn</span>
             </div>
             <p>A private, on-device health records vault for iPhone and iPad. No accounts. No tracking.</p>
-            <AppStoreBadge url={APP_STORE_URL} />
           </div>
           <div className="footer-col">
             <h5>Product</h5>

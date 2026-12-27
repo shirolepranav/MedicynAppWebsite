@@ -1,20 +1,20 @@
 /* ============ Reusable building blocks ============ */
 
 /* Phone mockup */
-function Phone({ src, size = "md", className = "", style }) {
+function Phone({ src, alt = "", size = "md", className = "", style, loading = "lazy" }) {
   const sizeClass = size === "sm" ? "phone-sm" : size === "lg" ? "phone-lg" : size === "md" ? "phone-md" : "";
   return (
     <div className={`phone ${sizeClass} ${className}`} style={style}>
       <div className="phone-notch"></div>
       <div className="phone-screen">
-        <img src={src} alt="" loading="lazy" />
+        <img src={src} alt={alt} loading={loading} />
       </div>
     </div>);
 
 }
 
 /* Reveal-on-scroll wrapper */
-function Reveal({ children, className = "", stagger = false, as: Tag = "div", ...props }) {
+function Reveal({ children, className = "", as: Tag = "div", ...props }) {
   const ref = React.useRef(null);
   React.useEffect(() => {
     const el = ref.current;
@@ -28,22 +28,23 @@ function Reveal({ children, className = "", stagger = false, as: Tag = "div", ..
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+      // threshold 0 = reveal as soon as any part shows, so tall blocks never sit blank
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
   return (
-    <Tag ref={ref} className={`${stagger ? "reveal-stagger" : "reveal"} ${className}`} {...props}>
+    <Tag ref={ref} className={`reveal ${className}`} {...props}>
       {children}
     </Tag>);
 
 }
 
-/* App Store CTA badge */
-function AppStoreBadge({ url, className = "" }) {
+/* App Store CTA badge. Pass light on dark backgrounds so it stands out. */
+function AppStoreBadge({ url, light = false, className = "" }) {
   return (
-    <a href={url} className={`appstore-badge ${className}`} target="_blank" rel="noopener">
+    <a href={url} className={`appstore-badge ${light ? "appstore-badge-light" : ""} ${className}`} target="_blank" rel="noopener">
       <span className="apple">{Icons.apple}</span>
       <span className="label">
         <small style={{ fontFamily: "-apple-system" }}>Download on the</small>

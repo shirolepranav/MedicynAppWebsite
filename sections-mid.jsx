@@ -1,45 +1,57 @@
-/* ============ Privacy manifesto, Story (sticky), Features grid ============ */
+/* ============ Privacy diagram, Story (sticky), Features ============ */
+
+/* Shows where records live: on the device, with one optional path to iCloud */
+function PrivacyDiagram() {
+  return (
+    <div className="flow">
+      <div className="flow-device">
+        <div className="flow-device-head">
+          <span className="flow-icon">{Icons.lock}</span>
+          <div>
+            <h3>Your iPhone or iPad</h3>
+            <p>Encrypted. Opens with Face ID or Touch ID.</p>
+          </div>
+        </div>
+        <ul className="flow-records">
+          <li>Medications</li>
+          <li>Lab reports</li>
+          <li>Allergies</li>
+          <li>Appointments</li>
+          <li>Documents</li>
+        </ul>
+      </div>
+      <div className="flow-branches">
+        <div className="flow-branch flow-branch-on">
+          <p className="flow-note">Off by default. Encrypted with your passphrase.</p>
+          <div className="flow-node">
+            <h3>Your iCloud Drive</h3>
+            <p>A backup only you can open.</p>
+          </div>
+        </div>
+        <div className="flow-branch flow-branch-off">
+          <p className="flow-note">No connection.</p>
+          <div className="flow-node">
+            <h3>Medicyn</h3>
+            <p>We have no servers and receive nothing.</p>
+          </div>
+        </div>
+      </div>
+    </div>);
+
+}
 
 function Privacy() {
-  const items = [
-  "No servers of our own",
-  "No accounts required",
-  "No third-party tracking",
-  "No data collection",
-  "No ads, ever"];
-
   return (
-    <section className="section manifesto" id="privacy">
+    <section className="section section-major manifesto" id="privacy">
       <div className="container">
         <div className="manifesto-layout">
           <Reveal>
-            <span className="eyebrow">Privacy by design</span>
-            <h2 className="h-1" style={{ marginTop: 24 }}>
-              Your health is <em>yours</em>. We made sure it stays that way.
-            </h2>
-            <p className="lede" style={{ marginTop: 28 }}>Most health apps treat your records as data to be moved, mined, and monetized. Medicyn is the opposite. Your records live on your device, encrypted and protected by Face ID or Touch ID. The only thing that leaves it is an encrypted backup, and only if you turn that on. We can't see it. Nobody can.
-
-
-
-            </p>
-            <div style={{ display: "flex", gap: 16, marginTop: 36, alignItems: "center", flexWrap: "wrap" }}>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "10px 16px", background: "rgba(255,255,255,0.06)", borderRadius: 999, fontSize: 13, color: "var(--sage-light)" }}>
-                <span style={{ width: 16, height: 16, display: "inline-flex" }}>{Icons.lock}</span>
-                For you and your family
-              </div>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "10px 16px", background: "rgba(255,255,255,0.06)", borderRadius: 999, fontSize: 13, color: "var(--sage-light)" }}>
-                <span style={{ width: 16, height: 16, display: "inline-flex" }}>{Icons.scan}</span>
-                Works offline
-              </div>
-            </div>
+            <h2 className="h-1">Your health is yours. We made sure it stays that way.</h2>
+            <p className="lede">Most health apps treat your records as data to be moved, mined, and monetized. Medicyn keeps them on your device. Nothing leaves unless you share a record, export a backup, or turn on encrypted iCloud Backup.</p>
+            <p className="manifesto-facts">No accounts, no ads, no third-party tracking. Works offline.</p>
           </Reveal>
-          <Reveal stagger className="privacy-list">
-            {items.map((t) =>
-            <div className="privacy-item" key={t}>
-                <span>{t}</span>
-                <span className="x">{Icons.x}</span>
-              </div>
-            )}
+          <Reveal>
+            <PrivacyDiagram />
           </Reveal>
         </div>
       </div>
@@ -50,28 +62,28 @@ function Privacy() {
 function Story() {
   const panels = [
   {
-    eyebrow: "Smart feature 01",
     title: "Your records, intelligently sorted.",
-    body: "Medicyn understands what you've added. Track adherence. See illness frequency. Spot patterns. Your history isn't just stored — it's analyzed locally to help you understand your own health.",
-    phone: "assets/screen-analytics-1.png"
+    body: "Medicyn understands what you've added. Track adherence. See illness frequency. Spot patterns. It's all analyzed on your device, to help you understand your own health.",
+    phone: "assets/screen-analytics-1.png",
+    alt: "Analytics screen with medication adherence and vaccination status"
   },
   {
-    eyebrow: "Smart feature 02",
     title: "Scan and digitize. In seconds.",
-    body: "Point your camera at a prescription, a lab report, or a hospital discharge form. Medicyn auto-detects edges, corrects perspective, and extracts the text — so every word is searchable later.",
-    phone: "assets/screen-feature-01.png"
+    body: "Point your camera at a prescription, a lab report, or a hospital discharge form. Medicyn auto-detects edges, corrects perspective, and extracts the text, so every word is searchable later.",
+    phone: "assets/screen-feature-01.png",
+    alt: "Add Document sheet with scan, files and photos options"
   },
   {
-    eyebrow: "Smart feature 03",
     title: "Emergency card, one tap away.",
-    body: "Your card is auto-populated with active ailments, medications, allergies, severity flags — all the information first responders need, ready to share when seconds matter.",
-    phone: "assets/screen-emergency.png"
+    body: "Your card is auto-populated with active ailments, medications, allergies, and severity flags. It's the information first responders need, ready to share when seconds matter.",
+    phone: "assets/screen-emergency-card.jpg",
+    alt: "Emergency card with severe allergies and active conditions"
   },
   {
-    eyebrow: "Smart feature 04",
     title: "See how everything connects.",
-    body: "Link medications and prescriptions to specific ailments. Log symptom or allergy episodes over time. Medicyn shows you the full clinical picture in one clear timeline — not as a pile of disconnected records.",
-    phone: "assets/screen-analytics-2.png"
+    body: "Link medications and prescriptions to specific ailments. Log symptom or allergy episodes over time. Open a medication and you can see the condition it treats, instead of a pile of disconnected records.",
+    phone: "assets/screen-linked-condition.jpg",
+    alt: "Medication details for Metformin, linked to Type 2 Diabetes"
   }];
 
 
@@ -101,8 +113,7 @@ function Story() {
           <div className="story-text">
             {panels.map((p, i) =>
             <div className={`story-text-panel ${i === active ? "active" : ""}`} key={i}>
-                <span className="eyebrow">{p.eyebrow}</span>
-                <h3 className="h-1">{p.title}</h3>
+                <h2 className="h-2">{p.title}</h2>
                 <p className="lede">{p.body}</p>
               </div>
             )}
@@ -112,25 +123,20 @@ function Story() {
               const cls = i === active ? "active" : i < active ? "exited" : "";
               return (
                 <div className={`story-phone-wrap ${cls}`} key={i}>
-                  <Phone src={p.phone} size="md" />
+                  <Phone src={p.phone} alt={p.alt} size="md" />
                 </div>);
 
             })}
           </div>
-          <div className="story-progress">
-            {panels.map((_, i) =>
-            <div className={`story-progress-dot ${i === active ? "active" : ""}`} key={i} />
-            )}
-          </div>
         </div>
       </div>
-      {/* Mobile fallback */}
-      <div className="story-mobile-phones">
+      {/* Small screens: a plain list, each screenshot next to its own text */}
+      <div className="story-mobile">
         {panels.map((p, i) =>
-        <div key={i} style={{ textAlign: "center", padding: "0 var(--gutter)" }}>
-            <Phone src={p.phone} size="md" />
-            <h3 className="h-3" style={{ marginTop: 24 }}>{p.title}</h3>
-            <p className="body" style={{ marginTop: 12 }}>{p.body}</p>
+        <div className="story-mobile-item" key={i}>
+            <h2 className="h-2">{p.title}</h2>
+            <p className="lede">{p.body}</p>
+            <Phone src={p.phone} alt={p.alt} size="md" />
           </div>
         )}
       </div>
@@ -138,57 +144,119 @@ function Story() {
 
 }
 
-function Features() {
-  const features = [
-  { icon: "ailment", tone: "warm", title: "Ailments", body: "With linked medications, prescriptions, and records for full context." },
-  { icon: "pill", title: "Medications", body: "Dosages, schedules, status, and history — all in one place." },
-  { icon: "symptom", tone: "rose", title: "Symptoms & reactions", body: "Track episodes over time and watch patterns emerge." },
-  { icon: "calendar", tone: "sage", title: "Appointments", body: "Notes, follow-ups, and reminders — never miss what matters." },
-  { icon: "prescription", tone: "violet", title: "Prescriptions", body: "Doctor and pharmacy details. Renew without the scramble." },
-  { icon: "lab", title: "Lab reports", body: "Never lose another report. Save them no matter the format." },
-  { icon: "surgery", tone: "rose", title: "Surgeries", body: "Procedure details, recovery notes, and important dates." },
-  { icon: "allergy", tone: "warm", title: "Allergies", body: "Severity, reactions, and triggers — front and center." },
-  { icon: "vaccine", tone: "sage", title: "Vaccinations", body: "A complete immunization history that travels with you." },
-  { icon: "document", tone: "violet", title: "Documents", body: "Scanned medical files, discharge papers, anything else." },
-  { icon: "scan", title: "Scan & digitize", body: "Auto-edge detection, perspective correction, OCR text extraction." },
-  { icon: "scan", tone: "warm", title: "Scan to Fill", body: "Scan a prescription or report and the form fills in using the on-device model. Your own entries are never overwritten." },
-  { icon: "document", tone: "sage", title: "Visit Prep", body: "A one-page appointment PDF built from your allergies, medications, conditions and recent reports, with room for questions." },
-  { icon: "pill", title: "Widgets & Siri", body: "Next Dose, Next Appointment and Today widgets, plus Siri and Shortcuts." },
-  { icon: "link", tone: "violet", title: "iPad layout", body: "A sidebar, with records beside their details and two-column dashboards on larger screens." },
-  { icon: "emergency", tone: "rose", title: "Emergency card", body: "Critical info, accessible when you need it most." },
-  { icon: "bell", tone: "warm", title: "Reminders", body: "Medication and appointment alerts. All running locally." },
-  { icon: "search", title: "Global search", body: "Find any record instantly — including text inside scanned files." },
-  { icon: "family", tone: "sage", title: "Family profiles", body: "Manage up to six members with fully separate profiles." },
-  { icon: "backup", tone: "violet", title: "Backup & restore", body: "Export a backup, optionally passphrase-protected, or turn on encrypted iCloud Backup. Switch devices without losing a thing." }];
+/* ---- Small illustrations for the feature tiles (decorative, so hidden from screen readers) ---- */
 
+function ScanVisual() {
+  return (
+    <div className="v-scan" aria-hidden="true">
+      <div className="v-paper">
+        <strong>Rx</strong>
+        <i style={{ width: "80%" }}></i>
+        <i style={{ width: "62%" }}></i>
+        <i style={{ width: "72%" }}></i>
+        <i style={{ width: "40%" }}></i>
+      </div>
+      <span className="v-arrow">{Icons.arrow}</span>
+      <div className="v-form">
+        <div className="filled"><small>Medication</small>Metformin 500mg</div>
+        <div className="filled"><small>Frequency</small>Twice daily</div>
+        <div><small>Notes, typed by you</small>Take with dinner</div>
+      </div>
+    </div>);
+
+}
+
+function VisitVisual() {
+  const rows = ["Allergies", "Medications", "Conditions", "Recent reports"];
+  return (
+    <div className="v-visit" aria-hidden="true">
+      {rows.map((r, i) =>
+      <div className="v-visit-row" key={r}><span>{r}</span><i style={{ width: `${[34, 52, 44, 38][i]}%` }}></i></div>
+      )}
+      <div className="v-visit-questions"><span>Questions for the doctor</span><i></i><i></i></div>
+    </div>);
+
+}
+
+function FamilyVisual() {
+  return (
+    <div className="v-family" aria-hidden="true">
+      {["You", "Mum", "Dad", "Ana", "Leo", "Gran"].map((n) => <span key={n}>{n}</span>)}
+    </div>);
+
+}
+
+function Features() {
+  const recordTypes = [
+  ["ailment", "Ailments"], ["pill", "Medications"], ["symptom", "Symptoms & reactions"],
+  ["calendar", "Appointments"], ["prescription", "Prescriptions"], ["lab", "Lab reports"],
+  ["surgery", "Surgeries"], ["allergy", "Allergies"], ["vaccine", "Vaccinations"], ["document", "Documents"]];
+
+  const extras = [
+  { title: "Reminders", body: "Medication and appointment alerts, all running locally." },
+  { title: "Global search", body: "Find any record, including text inside scanned files." },
+  { title: "Widgets & Siri", body: "Next Dose, Next Appointment and Today widgets, plus Siri and Shortcuts." },
+  { title: "iPad layout", body: "A sidebar, with records beside their details and two-column dashboards." },
+  { title: "Backup & restore", body: "Export a backup, with a passphrase if you like, or turn on encrypted iCloud Backup." },
+  { title: "Scan & digitize", body: "Edge detection, perspective correction and text extraction." }];
 
   return (
-    <section className="section" id="features" style={{ background: "var(--bg)" }}>
+    <section className="section" id="features">
       <div className="container">
         <Reveal>
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Everything in one place</span>
-              <h2 className="h-1" style={{ marginTop: 24 }}>
-                Ways to keep <em>track</em> of your health.
-              </h2>
-            </div>
-            <p className="lede">Ailments, medications, labs, scans, allergies, vaccinations — Medicyn covers every kind of record in your medical life, and links them together so context is never more than a tap away.
-
-
-
-            </p>
-          </div>
+          <h2 className="h-2 section-title">Less paperwork before, during and after the doctor.</h2>
         </Reveal>
-        <Reveal stagger className="features-grid">
-          {features.map((f, i) =>
-          <div className="feature-cell" key={f.title} data-tone={f.tone || "default"}>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <div className="icon-wrap">{Icons[f.icon]}</div>
-              <h4>{f.title}</h4>
-              <p>{f.body}</p>
+
+        {/* Four headline features */}
+        <div className="tiles">
+          <Reveal className="tile tile-wide">
+            <div className="tile-copy">
+              <h3 className="h-3">Scan to Fill</h3>
+              <p>Scan a prescription or report and the form fills itself in, using Apple's on-device model. Your own entries are never overwritten. Requires Apple Intelligence.</p>
             </div>
-          )}
+            <ScanVisual />
+          </Reveal>
+          <Reveal className="tile tile-dark">
+            <div className="tile-copy">
+              <h3 className="h-3">Emergency card</h3>
+              <p>Severe allergies, conditions and medications on one card.</p>
+            </div>
+            <img className="tile-shot" src="assets/crop-emergency.jpg" alt="Emergency card listing a severe penicillin allergy and active conditions" loading="lazy" />
+          </Reveal>
+          <Reveal className="tile">
+            <div className="tile-copy">
+              <h3 className="h-3">Family profiles</h3>
+              <p>Up to six people, each with fully separate records.</p>
+            </div>
+            <FamilyVisual />
+          </Reveal>
+          <Reveal className="tile tile-wide">
+            <div className="tile-copy">
+              <h3 className="h-3">Visit Prep</h3>
+              <p>A one-page PDF for your next appointment, built from your own records, with room for questions.</p>
+            </div>
+            <VisitVisual />
+          </Reveal>
+        </div>
+
+        {/* Everything else, kept compact */}
+        <Reveal className="more">
+          <div>
+            <h3 className="h-3">What you can record</h3>
+            <ul className="record-types">
+              {recordTypes.map(([icon, name]) =>
+              <li key={name}><span>{Icons[icon]}</span>{name}</li>
+              )}
+            </ul>
+          </div>
+          <div>
+            <h3 className="h-3">Also included</h3>
+            <dl className="extras">
+              {extras.map((e) =>
+              <div key={e.title}><dt>{e.title}</dt><dd>{e.body}</dd></div>
+              )}
+            </dl>
+          </div>
         </Reveal>
       </div>
     </section>);

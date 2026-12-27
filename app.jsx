@@ -17,7 +17,6 @@ function App() {
     <>
       <Nav />
       <Hero layout={tweaks.heroLayout} />
-      <Marquee />
       <Privacy />
       <Story />
       <Features />
